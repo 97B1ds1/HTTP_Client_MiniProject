@@ -1,0 +1,3 @@
+https://cat-fact.herokuapp.com/
+https://dog.ceo/api/breeds/image/random
+https://xeno-canto.org/api/3/recordings

@@ -1,40 +1,36 @@
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /*
-Крч, сделай приложение, которое отправляет http запрос на любое веб api.
-От туда ты получаешь ответ. Потом запиши ответ в txt файл.
-Не юзай никакие либы, только сухая джава и ее дефолтные пакеты.
-Желательно учесть ООП, то есть не писать всю бизнес логику в main методе,
-а разделить на классы.
+Refactor for OOP compliance.
+
+Concurrent multi-threaded request execution.
+
+Source target API URLs from input.txt.
+
+Output format: url METHOD: response.
+
+Thread-safe synchronized file output.
  */
 public class Main{
 
-    private static final String POSTS_API_URL = "https://cat-fact.herokuapp.com/";
+    //String requestBody = "{\"name\": \"Apple iPhone 11, 64GB\", \"data\": {\"price\": 400, \"color\": \"Purple\"}}";
+    public static void main(String[] args){
+        TakeApi apis = new TakeApi("input.txt");
+        System.out.println(apis.getUrls());
+        ExecutorService executor = Executors.newFixedThreadPool(10);
+        for (String url: apis.getUrls()){
+            executor.execute(new ApiTask(url, "GET"));
+            executor.execute(new ApiTask(url, "POST"));
+            executor.execute(new ApiTask(url, "DELETE"));
+            executor.execute(new ApiTask(url, "PUT"));
 
-    public static void getInfo(){
-        HttpClient client = HttpClient.newHttpClient();
-        HttpRequest request = HttpRequest.newBuilder()
-                .GET()
-                .uri(URI.create(POSTS_API_URL))
-                .build();
-        try {
-            BufferedWriter writer = new BufferedWriter(new FileWriter("output.txt"));
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-            writer.write(response.body());
-            writer.close();
-        } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
-        }
-    }
+                }
+        executor.shutdown();
 
-    public static void main(String[] args) {
-        getInfo();
 
     }
+
+
 }
+
