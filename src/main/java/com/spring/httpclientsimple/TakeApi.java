@@ -1,12 +1,16 @@
+package com.spring.httpclientsimple;
+
+import org.springframework.stereotype.Component;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 
+@Component
 public class TakeApi {
-    private ArrayList<String> urls = new ArrayList<>();
-    //private StringBuilder sb = new StringBuilder("");
-    public TakeApi(String fileName) {
+    public ArrayList<String> readUrls(String fileName) {
+        ArrayList<String> urls = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
             String line;
             while ((line = br.readLine()) != null) {
@@ -15,9 +19,6 @@ public class TakeApi {
         } catch (IOException e) {
             System.out.println("Error reading file.");
         }
-    }
-
-    public ArrayList<String> getUrls() {
         return urls;
     }
 }
